@@ -19,3 +19,18 @@ models/*.pkl
 # Temporary files
 *.log
 .DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+Thumbs.db
