@@ -194,3 +194,249 @@ Planned activities:
 The development environment, GitHub repository and dataset audit have been successfully completed. The dataset has been verified, its class imbalance and duplicate records have been identified, and memory optimization has been performed.
 
 The project is ready to proceed to Week 1 – Day 2: Data Cleaning and Exploratory Data Analysis.
+
+---
+
+# Week 1 – Day 2: Data Cleaning and Exploratory Data Analysis (EDA)
+
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project | Visa Inc. – Credit Card Fraud Detection Using Machine Learning |
+| Platform | Internmo |
+| Domain | Data Science |
+| Week | Week 1 |
+| Day | Day 2 |
+| Date | 26 December 2026 |
+| Status | Completed (Pending GitHub Approval / Submission) |
+| Development Environment | Ubuntu Linux, VS Code, Antigravity IDE |
+| Programming Language | Python 3.13.9 (`.venv`) |
+
+---
+
+## 1. Objective
+
+Investigate and remove exact duplicate rows from the raw dataset without modifying `data/raw/creditcard.csv`, assign a unique sequential identifier (`txn_id`), engineer five time-based features from elapsed seconds, conduct exploratory data analysis (transaction amount distributions, outliers, amount bands, and hourly fraud patterns), export `data/processed/creditcard_cleaned.csv`, and validate all deliverables.
+
+No feature scaling, SMOTE/resampling, model training, SQL loading, or dashboard development was performed.
+
+## 2. Tasks Completed
+
+- Verified raw dataset integrity using SHA-256 (`76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89`) before and after processing.
+- Investigated exact duplicate rows overall, by `Class`, by duplicate group size, and for conflicting labels on identical feature vectors.
+- Removed exact duplicate rows using `keep='first'` and reset row indices.
+- Added sequential non-predictive transaction identifier `txn_id` (`1` to `283,726`).
+- Engineered five time-based features from `Time` while preserving the original `Time` column.
+- Performed overall and class-wise `Amount` EDA, IQR outlier analysis, amount-band breakdown, Mann-Whitney U test, and hourly / day-cycle fraud analysis.
+- Generated two EDA visualizations in `reports/screenshots/`.
+- Exported and reload-verified `data/processed/creditcard_cleaned.csv`.
+- Created and executed `notebooks/02_data_cleaning_eda.ipynb` with zero errors.
+- Created structured JSON and Markdown Day 2 reports.
+
+## 3. Duplicate Investigation & Cleaning Results
+
+| Metric | Raw (Before) | Cleaned (After) | Change |
+|---|---:|---:|---:|
+| Rows | 284,807 | 283,726 | -1,081 |
+| Columns | 31 | 37 | +6 |
+| Legitimate (`Class = 0`) | 284,315 (99.8273%) | 283,253 (99.8333%) | -1,062 |
+| Fraud (`Class = 1`) | 492 (0.1727%) | 473 (0.1667%) | -19 |
+| Imbalance ratio (Legit : Fraud) | 577.88 : 1 | 598.84 : 1 | +20.96 |
+| Exact duplicates | 1,081 (0.3796%) | 0 | -1,081 |
+| Missing values | 0 | 0 | 0 |
+
+Additional duplicate findings:
+- Total rows participating in duplicate groups (`keep=False`): `1,854` across `773` unique groups (largest group size: `18`).
+- Identical feature groups with conflicting `Class` labels: `0`.
+
+## 4. Transaction Identifier & Engineered Time Features
+
+- **`txn_id`:** Sequential `int64` identifier from `1` to `283,726` (`283,726` unique, `0` missing). Strictly an audit/join key; not to be used as a predictive feature.
+- **Time-based features** (derived from anonymized elapsed seconds in `Time`, **not** calendar timestamps):
+  - `Hour_Index = floor(Time / 3600)` — range `0` to `47`
+  - `Hour_of_Day = Hour_Index mod 24` — range `0` to `23`
+  - `Day_Index = floor(Time / 86400)` — range `0` to `1`
+  - `Hour_Sin = sin(2π × Hour_of_Day / 24)` — range `-1.0` to `1.0`
+  - `Hour_Cos = cos(2π × Hour_of_Day / 24)` — range `-1.0` to `1.0`
+  - Max unit-circle identity deviation (`|Hour_Sin² + Hour_Cos² - 1|`): `1.110e-16`
+
+## 5. EDA Findings
+
+### Transaction Amount (Cleaned Dataset)
+
+| Statistic | Overall | Legitimate (`0`) | Fraud (`1`) |
+|---|---:|---:|---:|
+| Mean | 88.47 | 88.41 | 123.87 |
+| Median | 22.00 | 22.00 | 9.82 |
+| Std Dev | 250.40 | 250.38 | 260.21 |
+| Max | 25,691.16 | 25,691.16 | 2,125.87 |
+| Skewness | 16.98 | 17.00 | 3.72 |
+| Zero-amount count | 1,808 (0.64%) | 1,783 (0.63%) | 25 (5.29%) |
+| IQR Outliers (`> Q75 + 1.5×IQR`) | 31,685 (11.17%) | 31,621 (11.16%) | 67 (14.16%) |
+
+- Both classes are heavily right-skewed, pulling means well above medians (fraud mean − median = `114.05`).
+- Two-sided Mann-Whitney U test (`Amount`, fraud vs. legitimate): `U = 59,517,129.5`, `p = 2.6861e-05` (distributional rank difference, though substantial overlap remains).
+- Amount bands: zero-amount transactions have the highest fraud rate (`1.3827%`, `25 / 1,808`); `0.01 – 10.00` contains `45.03%` of all fraud events (`213 / 473`).
+
+### Fraud by Hour & Day Cycle
+
+- `Day_Index 0` (`Hour_Index` 0–23): `144,236` transactions, `272` fraud (`0.1886%`).
+- `Day_Index 1` (`Hour_Index` 24–47): `139,490` transactions, `201` fraud (`0.1441%`).
+- Highest fraud-rate hours: `02` (`1.4510%`, `48 / 3,308`), `04` (`1.0436%`, `23 / 2,204`), `03` (`0.4875%`, `17 / 3,487`), `05` (`0.3681%`, `11 / 2,988`), `07` (`0.3180%`, `23 / 7,233`).
+- Highest fraud-count hours: `11` (`53`), `02` (`48`), `17` (`28`), `18` (`28`), `15` (`26`).
+
+## 6. Deliverables Created
+
+| File | Description |
+|---|---|
+| `scripts/day2_data_cleaning_eda.py` | Reusable Day 2 cleaning, feature engineering, EDA, and plotting script |
+| `data/processed/creditcard_cleaned.csv` | Cleaned dataset (`283,726 × 37`, `157.36 MB`) |
+| `notebooks/02_data_cleaning_eda.ipynb` | Executed Day 2 notebook (12 sections, 0 errors) |
+| `reports/day2_data_cleaning_eda.json` | Structured Day 2 statistics and validation results |
+| `reports/day2_data_cleaning_eda_report.md` | Detailed Day 2 cleaning and EDA report |
+| `reports/screenshots/w1_eda_amount_distribution.png` | Legitimate vs. fraud transaction amount comparison |
+| `reports/screenshots/w1_eda_fraud_by_hour.png` | Hourly transaction volume, fraud count, and fraud rate chart |
+| `reports/daily_progress.md` | Updated with Week 1 Day 2 progress entry |
+
+## 7. Validation Status
+
+All 12 automated pipeline checks passed (raw SHA-256 unchanged, original columns preserved, numeric/finite values, zero duplicates remaining, zero missing values, `283,726` / `283,253` / `473` exact counts, `txn_id` uniqueness, time-feature ranges & unit-circle identity, CSV reload verification, and non-empty visualizations). Notebook executed cleanly with zero errors.
+
+## 8. GitHub Submission
+
+**Status:** Pending user review and approval (Day 2 changes have **not** been committed or pushed yet).
+
+**Repository:**  
+https://github.com/karanbhilare58/fraud-risk-analytics
+
+*(Commit URL will be added after approval and push.)*
+
+---
+
+**Day 2 Conclusion**
+
+The cleaned, duplicate-free dataset (`283,726` rows × `37` columns) and full EDA deliverables are complete and validated. The project is ready to move to Week 1 – Day 3 after user review.
+
+---
+
+# Week 1 – Day 2: Data Cleaning and Exploratory Data Analysis (EDA)
+
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project | Visa Inc. – Credit Card Fraud Detection Using Machine Learning |
+| Platform | Internmo |
+| Domain | Data Science |
+| Week | Week 1 |
+| Day | Day 2 |
+| Date | 26 December 2026 |
+| Status | Completed (Pending GitHub Approval / Submission) |
+| Development Environment | Ubuntu Linux, VS Code, Antigravity IDE |
+| Programming Language | Python 3.13.9 (`.venv`) |
+
+---
+
+## 1. Objective
+
+Investigate and remove exact duplicate rows from the raw dataset without modifying `data/raw/creditcard.csv`, assign a unique sequential identifier (`txn_id`), engineer five time-based features from elapsed seconds, conduct exploratory data analysis (transaction amount distributions, outliers, amount bands, and hourly fraud patterns), export `data/processed/creditcard_cleaned.csv`, and validate all deliverables.
+
+No feature scaling, SMOTE/resampling, model training, SQL loading, or dashboard development was performed.
+
+## 2. Tasks Completed
+
+- Verified raw dataset integrity using SHA-256 (`76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89`) before and after processing.
+- Investigated exact duplicate rows overall, by `Class`, by duplicate group size, and for conflicting labels on identical feature vectors.
+- Removed exact duplicate rows using `keep='first'` and reset row indices.
+- Added sequential non-predictive transaction identifier `txn_id` (`1` to `283,726`).
+- Engineered five time-based features from `Time` while preserving the original `Time` column.
+- Performed overall and class-wise `Amount` EDA, IQR outlier analysis, amount-band breakdown, Mann-Whitney U test, and hourly / day-cycle fraud analysis.
+- Generated two EDA visualizations in `reports/screenshots/`.
+- Exported and reload-verified `data/processed/creditcard_cleaned.csv`.
+- Created and executed `notebooks/02_data_cleaning_eda.ipynb` with zero errors.
+- Created structured JSON and Markdown Day 2 reports.
+
+## 3. Duplicate Investigation & Cleaning Results
+
+| Metric | Raw (Before) | Cleaned (After) | Change |
+|---|---:|---:|---:|
+| Rows | 284,807 | 283,726 | -1,081 |
+| Columns | 31 | 37 | +6 |
+| Legitimate (`Class = 0`) | 284,315 (99.8273%) | 283,253 (99.8333%) | -1,062 |
+| Fraud (`Class = 1`) | 492 (0.1727%) | 473 (0.1667%) | -19 |
+| Imbalance ratio (Legit : Fraud) | 577.88 : 1 | 598.84 : 1 | +20.96 |
+| Exact duplicates | 1,081 (0.3796%) | 0 | -1,081 |
+| Missing values | 0 | 0 | 0 |
+
+Additional duplicate findings:
+- Total rows participating in duplicate groups (`keep=False`): `1,854` across `773` unique groups (largest group size: `18`).
+- Identical feature groups with conflicting `Class` labels: `0`.
+
+## 4. Transaction Identifier & Engineered Time Features
+
+- **`txn_id`:** Sequential `int64` identifier from `1` to `283,726` (`283,726` unique, `0` missing). Strictly an audit/join key; not to be used as a predictive feature.
+- **Time-based features** (derived from anonymized elapsed seconds in `Time`, **not** calendar timestamps):
+  - `Hour_Index = floor(Time / 3600)` — range `0` to `47`
+  - `Hour_of_Day = Hour_Index mod 24` — range `0` to `23`
+  - `Day_Index = floor(Time / 86400)` — range `0` to `1`
+  - `Hour_Sin = sin(2π × Hour_of_Day / 24)` — range `-1.0` to `1.0`
+  - `Hour_Cos = cos(2π × Hour_of_Day / 24)` — range `-1.0` to `1.0`
+  - Max unit-circle identity deviation (`|Hour_Sin² + Hour_Cos² - 1|`): `1.110e-16`
+
+## 5. EDA Findings
+
+### Transaction Amount (Cleaned Dataset)
+
+| Statistic | Overall | Legitimate (`0`) | Fraud (`1`) |
+|---|---:|---:|---:|
+| Mean | 88.47 | 88.41 | 123.87 |
+| Median | 22.00 | 22.00 | 9.82 |
+| Std Dev | 250.40 | 250.38 | 260.21 |
+| Max | 25,691.16 | 25,691.16 | 2,125.87 |
+| Skewness | 16.98 | 17.00 | 3.72 |
+| Zero-amount count | 1,808 (0.64%) | 1,783 (0.63%) | 25 (5.29%) |
+| IQR Outliers (`> Q75 + 1.5×IQR`) | 31,685 (11.17%) | 31,621 (11.16%) | 67 (14.16%) |
+
+- Both classes are heavily right-skewed, pulling means well above medians (fraud mean − median = `114.05`).
+- Two-sided Mann-Whitney U test (`Amount`, fraud vs. legitimate): `U = 59,517,129.5`, `p = 2.6861e-05` (distributional rank difference, though substantial overlap remains).
+- Amount bands: zero-amount transactions have the highest fraud rate (`1.3827%`, `25 / 1,808`); `0.01 – 10.00` contains `45.03%` of all fraud events (`213 / 473`).
+
+### Fraud by Hour & Day Cycle
+
+- `Day_Index 0` (`Hour_Index` 0–23): `144,236` transactions, `272` fraud (`0.1886%`).
+- `Day_Index 1` (`Hour_Index` 24–47): `139,490` transactions, `201` fraud (`0.1441%`).
+- Highest fraud-rate hours: `02` (`1.4510%`, `48 / 3,308`), `04` (`1.0436%`, `23 / 2,204`), `03` (`0.4875%`, `17 / 3,487`), `05` (`0.3681%`, `11 / 2,988`), `07` (`0.3180%`, `23 / 7,233`).
+- Highest fraud-count hours: `11` (`53`), `02` (`48`), `17` (`28`), `18` (`28`), `15` (`26`).
+
+## 6. Deliverables Created
+
+| File | Description |
+|---|---|
+| `scripts/day2_data_cleaning_eda.py` | Reusable Day 2 cleaning, feature engineering, EDA, and plotting script |
+| `data/processed/creditcard_cleaned.csv` | Cleaned dataset (`283,726 × 37`, `157.36 MB`) |
+| `notebooks/02_data_cleaning_eda.ipynb` | Executed Day 2 notebook (12 sections, 0 errors) |
+| `reports/day2_data_cleaning_eda.json` | Structured Day 2 statistics and validation results |
+| `reports/day2_data_cleaning_eda_report.md` | Detailed Day 2 cleaning and EDA report |
+| `reports/screenshots/w1_eda_amount_distribution.png` | Legitimate vs. fraud transaction amount comparison |
+| `reports/screenshots/w1_eda_fraud_by_hour.png` | Hourly transaction volume, fraud count, and fraud rate chart |
+| `reports/daily_progress.md` | Updated with Week 1 Day 2 progress entry |
+
+## 7. Validation Status
+
+All 12 automated pipeline checks passed (raw SHA-256 unchanged, original columns preserved, numeric/finite values, zero duplicates remaining, zero missing values, `283,726` / `283,253` / `473` exact counts, `txn_id` uniqueness, time-feature ranges & unit-circle identity, CSV reload verification, and non-empty visualizations). Notebook executed cleanly with zero errors.
+
+## 8. GitHub Submission
+
+**Status:** Pending user review and approval (Day 2 changes have **not** been committed or pushed yet).
+
+**Repository:**  
+https://github.com/karanbhilare58/fraud-risk-analytics
+
+*(Commit URL will be added after approval and push.)*
+
+---
+
+**Day 2 Conclusion**
+
+The cleaned, duplicate-free dataset (`283,726` rows × `37` columns) and full EDA deliverables are complete and validated. The project is ready to move to Week 1 – Day 3 after user review.

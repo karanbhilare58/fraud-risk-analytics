@@ -34,3 +34,6 @@ credentials.json
 *.swp
 *.bak
 Thumbs.db
+
+# Generated processed datasets
+data/processed/
