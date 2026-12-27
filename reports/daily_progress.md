@@ -440,3 +440,165 @@ https://github.com/karanbhilare58/fraud-risk-analytics
 **Day 2 Conclusion**
 
 The cleaned, duplicate-free dataset (`283,726` rows × `37` columns) and full EDA deliverables are complete and validated. The project is ready to move to Week 1 – Day 3 after user review.
+
+---
+
+# Week 1 – Day 3: Behavioural Risk Segmentation & Training-Data Preparation
+
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project | Visa Inc. – Credit Card Fraud Detection Using Machine Learning |
+| Platform | Internmo |
+| Domain | Data Science |
+| Week | Week 1 |
+| Day | Day 3 |
+| Date | 27 December 2026 |
+| Status | Completed (Pending GitHub Approval / Submission) |
+| Development Environment | Ubuntu Linux, VS Code, Antigravity IDE |
+| Programming Language | Python 3.13.9 (`.venv`) |
+
+---
+
+## 1. Objective
+
+Implement the official Visa PRD (Sections 5.3, 8.2, and 9.1) behavioural risk segmentation and leakage-free training-data preparation pipeline using `data/processed/creditcard_cleaned.csv`:
+- Fit `MiniBatchKMeans` strictly on `V1`–`V28` to assign `BRS-01`–`BRS-20`.
+- Perform a stratified 80/20 train/test split **before** scaling or resampling.
+- Fit `RobustScaler` **only** on training `Amount` and `Time`.
+- Apply `SMOTE(sampling_strategy=0.10, k_neighbors=5, random_state=42)` **only** to the scaled training set.
+- Export Parquet datasets, joblib models, scaling visualization, and audit reports.
+
+No model training, cross-validation, out-of-fold probabilities, threshold curves, SQL, BI dashboards, or deployment work was started.
+
+## 2. Behavioural Risk Segmentation (`MiniBatchKMeans`)
+
+- Configuration: `MiniBatchKMeans(n_clusters=20, batch_size=4096, n_init=10, random_state=42)`
+- Input columns: `V1`–`V28` only (`28` features; excluded `Class`, `Amount`, `Time`, `txn_id`, and time features).
+- Final inertia: `4,916,097.20`
+- Labels assigned: `20` non-empty segments (`BRS-01` through `BRS-20`), derived from anonymised PCA components (no inferred customer/merchant identities).
+- Highest fraud-rate segments:
+  - `BRS-11`: `3.0450%` (`69 / 2,266` txns, avg amt `25.17`, total fraud amt `6,240.29`)
+  - `BRS-17`: `1.4603%` (`23 / 1,575` txns, avg amt `107.34`, total fraud amt `463.05`)
+  - `BRS-03`: `1.4357%` (`101 / 7,035` txns, avg amt `44.87`, total fraud amt `11,788.58`)
+- Highest total fraud amount segment: `BRS-16` (`12,503.58` across `10` fraud txns; avg amt `1,703.18`).
+- Highest fraud count segment: `BRS-13` (`102` fraud txns out of `18,583`; `0.5489%`).
+- Zero-fraud segments observed: `BRS-04` (`394` txns) and `BRS-07` (`16,485` txns).
+
+## 3. Stratified Train / Test Split, `RobustScaler` & `SMOTE`
+
+| Partition | Rows | Legitimate (`0`) | Fraud (`1`) | Fraud Rate (%) |
+|---|---:|---:|---:|---:|
+| Full cleaned (`transactions_clean.parquet`) | 283,726 | 283,253 | 473 | 0.1667% |
+| Train before SMOTE (80%) | 226,980 | 226,602 | 378 | 0.1665% |
+| Train after SMOTE (`train_resampled.parquet`) | 249,262 | 226,602 | 22,660 | 9.0908% |
+| Test untouched (`test.parquet`, 20%) | 56,746 | 56,651 | 95 | 0.1674% |
+
+- `RobustScaler` (training set only):
+  - `Amount`: median (`center_`) = `22.080000`, IQR (`scale_`) = `72.160000`
+  - `Time`: median (`center_`) = `84816.000000`, IQR (`scale_`) = `85122.500000`
+- `SMOTE(sampling_strategy=0.10, k_neighbors=5, random_state=42)` added **`22,282`** synthetic fraud rows strictly to the scaled training set (10% of the majority class — not 50/50). Test set remained untouched.
+- Predictor exclusion verified: `txn_id`, `Risk_Segment`, `Hour_Index`, `Hour_of_Day`, `Day_Index`, and unscaled `Amount`/`Time` are excluded from `train_resampled.parquet` and `test.parquet`. Unscaled `Amount` and `Time` are preserved in `transactions_clean.parquet`.
+
+## 4. Deliverables Created
+
+| File | Description |
+|---|---|
+| `scripts/day3_segmentation_preprocessing.py` | Reproducible Day 3 segmentation & preprocessing pipeline |
+| `notebooks/03_segmentation_preprocessing.ipynb` | Executed Day 3 notebook (0 errors) |
+| `data/processed/transactions_clean.parquet` | Full cleaned + `Risk_Segment` dataset (`283,726 × 38`, ignored by Git) |
+| `data/processed/train_resampled.parquet` | Scaled + SMOTE training set (`249,262 × 33`, ignored by Git) |
+| `data/processed/test.parquet` | Untouched scaled test set (`56,746 × 33`, ignored by Git) |
+| `data/processed/segment_profile.csv` | Segment risk profile sorted by fraud rate descending |
+| `models/segment_kmeans.joblib` | Fitted `MiniBatchKMeans` artifact (ignored by Git) |
+| `models/robust_scaler.joblib` | Fitted training `RobustScaler` artifact (ignored by Git) |
+| `reports/day3_preprocessing_audit.json` | Structured Day 3 audit and validation results |
+| `reports/day3_preprocessing_report.md` | Detailed Day 3 report |
+| `reports/screenshots/w1_day3_amount_scaling.png` | Before/after `Amount` `RobustScaler` boxplots |
+| `reports/daily_progress.md` | Appended Week 1 Day 3 progress entry |
+
+## 5. GitHub Submission
+
+**Status:** Pending user review and approval (Day 3 changes have **not** been committed or pushed yet).
+
+**Repository:**  
+https://github.com/karanbhilare58/fraud-risk-analytics
+
+*(Commit URL will be added after approval and push.)*
+
+---
+
+**Day 3 Conclusion**
+
+All segmentation, stratified splitting, scaling, SMOTE resampling, persistence, and validation steps passed with zero errors. The project is ready for Week 2 modelling after user review.
+
+
+---
+
+# Week 1 – Day 4: Model Pipeline Construction & Cross-Validation
+
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project | Visa Inc. – Credit Card Fraud Detection Using Machine Learning |
+| Platform | Internmo |
+| Domain | Data Science |
+| Week | Week 1 |
+| Day | Day 4 |
+| Date | 27 December 2026 |
+| Status | Completed (Pending GitHub Approval / Submission) |
+| Development Environment | Ubuntu Linux, VS Code, Antigravity IDE |
+| Programming Language | Python 3.13.9 (`.venv`) |
+
+---
+
+## 1. Objective
+
+Build leakage-safe `imblearn.pipeline.Pipeline` models on `data/processed/transactions_clean.parquet` (`283,726 × 38`, exact 32 PRD predictors) and compare the two prescribed candidate classifiers using identical 5-fold stratified cross-validation folds:
+- **Logistic Regression:** `LogisticRegression(max_iter=2000, C=0.1)`
+- **Histogram Gradient Boosting:** `HistGradientBoostingClassifier(learning_rate=0.08, max_iter=300, max_leaf_nodes=31, l2_regularization=1.0, random_state=42)`
+
+No out-of-fold probability export, threshold curve, final full-data model training, SQL, Excel, or BI work was started.
+
+## 2. Aggregate 5-Fold Stratified CV Results (Ranked by Mean PR-AUC)
+
+| Rank | Model | Mean PR-AUC | Std PR-AUC | Mean ROC-AUC | Std ROC-AUC | Total Time (s) |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | **Histogram Gradient Boosting** | **0.848336** | 0.018119 | 0.983161 | 0.004506 | 52.11 |
+| 2 | Logistic Regression | 0.741749 | 0.023260 | 0.978185 | 0.004001 | 22.20 |
+
+- **Current leading candidate:** **Histogram Gradient Boosting** leads by **`+0.106587`** in Mean PR-AUC and `+0.004976` in Mean ROC-AUC.
+- **Accuracy excluded:** With `99.8333%` legitimate transactions, a trivial always-legitimate classifier scores `99.8333%` accuracy while detecting `0%` of fraud.
+- **Not a production claim:** Further calibration, thresholding, error analysis, and monitoring are required before any deployment decision.
+
+## 3. Deliverables Created
+
+| File | Description |
+|---|---|
+| `scripts/day4_model_cross_validation.py` | Leakage-safe 5-fold stratified CV script |
+| `notebooks/04_model_cross_validation.ipynb` | Executed Day 4 CV notebook (0 errors) |
+| `reports/day4_model_comparison.json` | Fold-level and aggregate CV metrics + leakage audits |
+| `reports/day4_model_comparison.md` | Detailed Day 4 model comparison report |
+| `reports/screenshots/w1_day4_model_comparison.png` | Side-by-side PR-AUC & ROC-AUC fold comparison chart |
+| `reports/daily_progress.md` | Appended Week 1 Day 4 progress entry |
+
+## 4. Validation Status
+
+All 11 pipeline audits and all 15 independent validation checks passed (identical 5 stratified folds, 32 exact predictors, no identifier/target leakage, fold-only scaling verified, untouched validation folds, finite valid probabilities/metrics, notebook executed cleanly, Day 1–3 files intact, nothing staged/committed/pushed).
+
+## 5. GitHub Submission
+
+**Status:** Pending user review and approval (Day 4 changes have **not** been committed or pushed yet).
+
+**Repository:**  
+https://github.com/karanbhilare58/fraud-risk-analytics
+
+*(Commit URL will be added after approval and push.)*
+
+---
+
+**Day 4 Conclusion**
+
+Both leakage-safe candidate pipelines completed 5-fold stratified CV cleanly with zero leakage violations. **Histogram Gradient Boosting** currently ranks first on Mean PR-AUC and is ready for Day 5 review and approval.

@@ -1,0 +1,459 @@
+{
+  "metadata": {
+    "raw_source_file": "data/raw/creditcard.csv",
+    "raw_sha256_before": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "raw_sha256_after": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "raw_file_unchanged": true,
+    "cleaned_input_file": "data/processed/creditcard_cleaned.csv",
+    "input_rows": 283726,
+    "input_columns": 37,
+    "generated_utc": "2026-12-27T04:51:11.058054+00:00",
+    "pandas_version": "3.1.2",
+    "numpy_version": "2.5.5"
+  },
+  "segmentation": {
+    "algorithm": "MiniBatchKMeans",
+    "parameters": {
+      "n_clusters": 20,
+      "batch_size": 4096,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "input_columns": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28"
+    ],
+    "n_features_in": 28,
+    "inertia": 4916097.1958,
+    "unique_segment_count": 20,
+    "unique_segment_labels": [
+      "BRS-01",
+      "BRS-02",
+      "BRS-03",
+      "BRS-04",
+      "BRS-05",
+      "BRS-06",
+      "BRS-07",
+      "BRS-08",
+      "BRS-09",
+      "BRS-10",
+      "BRS-11",
+      "BRS-12",
+      "BRS-13",
+      "BRS-14",
+      "BRS-15",
+      "BRS-16",
+      "BRS-17",
+      "BRS-18",
+      "BRS-19",
+      "BRS-20"
+    ],
+    "model_path": "models/segment_kmeans.joblib",
+    "profile_csv_path": "data/processed/segment_profile.csv",
+    "segment_profile": [
+      {
+        "Risk_Segment": "BRS-11",
+        "Transaction_Count": 2266,
+        "Fraud_Count": 69,
+        "Legitimate_Count": 2197,
+        "Fraud_Rate_Pct": 3.045,
+        "Avg_Transaction_Amount": 25.17,
+        "Total_Fraud_Amount": 6240.29
+      },
+      {
+        "Risk_Segment": "BRS-17",
+        "Transaction_Count": 1575,
+        "Fraud_Count": 23,
+        "Legitimate_Count": 1552,
+        "Fraud_Rate_Pct": 1.4603,
+        "Avg_Transaction_Amount": 107.34,
+        "Total_Fraud_Amount": 463.05
+      },
+      {
+        "Risk_Segment": "BRS-03",
+        "Transaction_Count": 7035,
+        "Fraud_Count": 101,
+        "Legitimate_Count": 6934,
+        "Fraud_Rate_Pct": 1.4357,
+        "Avg_Transaction_Amount": 44.87,
+        "Total_Fraud_Amount": 11788.58
+      },
+      {
+        "Risk_Segment": "BRS-13",
+        "Transaction_Count": 18583,
+        "Fraud_Count": 102,
+        "Legitimate_Count": 18481,
+        "Fraud_Rate_Pct": 0.5489,
+        "Avg_Transaction_Amount": 35.37,
+        "Total_Fraud_Amount": 5493.4
+      },
+      {
+        "Risk_Segment": "BRS-08",
+        "Transaction_Count": 9408,
+        "Fraud_Count": 38,
+        "Legitimate_Count": 9370,
+        "Fraud_Rate_Pct": 0.4039,
+        "Avg_Transaction_Amount": 60.88,
+        "Total_Fraud_Amount": 4798.61
+      },
+      {
+        "Risk_Segment": "BRS-14",
+        "Transaction_Count": 4154,
+        "Fraud_Count": 15,
+        "Legitimate_Count": 4139,
+        "Fraud_Rate_Pct": 0.3611,
+        "Avg_Transaction_Amount": 173.56,
+        "Total_Fraud_Amount": 2982.09
+      },
+      {
+        "Risk_Segment": "BRS-16",
+        "Transaction_Count": 2829,
+        "Fraud_Count": 10,
+        "Legitimate_Count": 2819,
+        "Fraud_Rate_Pct": 0.3535,
+        "Avg_Transaction_Amount": 1703.18,
+        "Total_Fraud_Amount": 12503.58
+      },
+      {
+        "Risk_Segment": "BRS-06",
+        "Transaction_Count": 5848,
+        "Fraud_Count": 11,
+        "Legitimate_Count": 5837,
+        "Fraud_Rate_Pct": 0.1881,
+        "Avg_Transaction_Amount": 50.92,
+        "Total_Fraud_Amount": 183.58
+      },
+      {
+        "Risk_Segment": "BRS-20",
+        "Transaction_Count": 23204,
+        "Fraud_Count": 39,
+        "Legitimate_Count": 23165,
+        "Fraud_Rate_Pct": 0.1681,
+        "Avg_Transaction_Amount": 63.64,
+        "Total_Fraud_Amount": 5723.27
+      },
+      {
+        "Risk_Segment": "BRS-01",
+        "Transaction_Count": 29814,
+        "Fraud_Count": 27,
+        "Legitimate_Count": 29787,
+        "Fraud_Rate_Pct": 0.0906,
+        "Avg_Transaction_Amount": 42.53,
+        "Total_Fraud_Amount": 3535.83
+      },
+      {
+        "Risk_Segment": "BRS-18",
+        "Transaction_Count": 11102,
+        "Fraud_Count": 10,
+        "Legitimate_Count": 11092,
+        "Fraud_Rate_Pct": 0.0901,
+        "Avg_Transaction_Amount": 50.64,
+        "Total_Fraud_Amount": 539.56
+      },
+      {
+        "Risk_Segment": "BRS-05",
+        "Transaction_Count": 38829,
+        "Fraud_Count": 13,
+        "Legitimate_Count": 38816,
+        "Fraud_Rate_Pct": 0.0335,
+        "Avg_Transaction_Amount": 56.11,
+        "Total_Fraud_Amount": 2225.16
+      },
+      {
+        "Risk_Segment": "BRS-12",
+        "Transaction_Count": 7949,
+        "Fraud_Count": 2,
+        "Legitimate_Count": 7947,
+        "Fraud_Rate_Pct": 0.0252,
+        "Avg_Transaction_Amount": 86.67,
+        "Total_Fraud_Amount": 723.22
+      },
+      {
+        "Risk_Segment": "BRS-10",
+        "Transaction_Count": 30022,
+        "Fraud_Count": 5,
+        "Legitimate_Count": 30017,
+        "Fraud_Rate_Pct": 0.0167,
+        "Avg_Transaction_Amount": 53.47,
+        "Total_Fraud_Amount": 39.57
+      },
+      {
+        "Risk_Segment": "BRS-15",
+        "Transaction_Count": 13501,
+        "Fraud_Count": 2,
+        "Legitimate_Count": 13499,
+        "Fraud_Rate_Pct": 0.0148,
+        "Avg_Transaction_Amount": 86.14,
+        "Total_Fraud_Amount": 54.85
+      },
+      {
+        "Risk_Segment": "BRS-09",
+        "Transaction_Count": 21945,
+        "Fraud_Count": 3,
+        "Legitimate_Count": 21942,
+        "Fraud_Rate_Pct": 0.0137,
+        "Avg_Transaction_Amount": 112.03,
+        "Total_Fraud_Amount": 81.8
+      },
+      {
+        "Risk_Segment": "BRS-19",
+        "Transaction_Count": 22208,
+        "Fraud_Count": 2,
+        "Legitimate_Count": 22206,
+        "Fraud_Rate_Pct": 0.009,
+        "Avg_Transaction_Amount": 101.02,
+        "Total_Fraud_Amount": 117.96
+      },
+      {
+        "Risk_Segment": "BRS-02",
+        "Transaction_Count": 16575,
+        "Fraud_Count": 1,
+        "Legitimate_Count": 16574,
+        "Fraud_Rate_Pct": 0.006,
+        "Avg_Transaction_Amount": 148.96,
+        "Total_Fraud_Amount": 1096.99
+      },
+      {
+        "Risk_Segment": "BRS-04",
+        "Transaction_Count": 394,
+        "Fraud_Count": 0,
+        "Legitimate_Count": 394,
+        "Fraud_Rate_Pct": 0.0,
+        "Avg_Transaction_Amount": 927.11,
+        "Total_Fraud_Amount": 0.0
+      },
+      {
+        "Risk_Segment": "BRS-07",
+        "Transaction_Count": 16485,
+        "Fraud_Count": 0,
+        "Legitimate_Count": 16485,
+        "Fraud_Rate_Pct": 0.0,
+        "Avg_Transaction_Amount": 61.51,
+        "Total_Fraud_Amount": 0.0
+      }
+    ]
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "raw_predictor_columns": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount",
+      "Time",
+      "Hour_Sin",
+      "Hour_Cos"
+    ],
+    "model_feature_columns": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Hour_Sin",
+      "Hour_Cos",
+      "Amount_Scaled",
+      "Time_Scaled"
+    ],
+    "excluded_columns": [
+      "txn_id",
+      "Risk_Segment",
+      "Hour_Index",
+      "Hour_of_Day",
+      "Day_Index"
+    ],
+    "target_column": "Class",
+    "full_legitimate_count": 283253,
+    "full_fraud_count": 473,
+    "full_fraud_pct": 0.1667,
+    "train_rows": 226980,
+    "train_legitimate_count": 226602,
+    "train_fraud_count": 378,
+    "train_fraud_pct": 0.1665,
+    "test_rows": 56746,
+    "test_legitimate_count": 56651,
+    "test_fraud_count": 95,
+    "test_fraud_pct": 0.1674,
+    "test_minus_full_fraud_pct_pp": 0.000703
+  },
+  "scaler": {
+    "algorithm": "RobustScaler",
+    "fitted_on": "training_set_only",
+    "scaled_input_columns": [
+      "Amount",
+      "Time"
+    ],
+    "scaled_output_columns": [
+      "Amount_Scaled",
+      "Time_Scaled"
+    ],
+    "center": {
+      "Amount": 22.08,
+      "Time": 84816.0
+    },
+    "scale": {
+      "Amount": 72.16,
+      "Time": 85122.5
+    },
+    "model_path": "models/robust_scaler.joblib",
+    "train_raw_amount_median": 22.08,
+    "train_scaled_amount_median": 0.0,
+    "train_scaled_amount_iqr": 1.0,
+    "train_scaled_time_median": 0.0,
+    "train_scaled_time_iqr": 1.0
+  },
+  "smote": {
+    "algorithm": "SMOTE",
+    "applied_to": "scaled_training_set_only",
+    "parameters": {
+      "sampling_strategy": 0.1,
+      "k_neighbors": 5,
+      "random_state": 42
+    },
+    "train_before": {
+      "rows": 226980,
+      "legitimate_count": 226602,
+      "fraud_count": 378,
+      "minority_to_majority_ratio": 0.001668,
+      "fraud_pct": 0.1665
+    },
+    "train_after": {
+      "rows": 249262,
+      "legitimate_count": 226602,
+      "fraud_count": 22660,
+      "minority_to_majority_ratio": 0.099999,
+      "fraud_pct": 9.0908
+    },
+    "synthetic_fraud_rows_added": 22282
+  },
+  "output_files": {
+    "transactions_clean.parquet": {
+      "path": "data/processed/transactions_clean.parquet",
+      "size_bytes": 73939928,
+      "size_mb": 70.5146
+    },
+    "train_resampled.parquet": {
+      "path": "data/processed/train_resampled.parquet",
+      "size_bytes": 66066240,
+      "size_mb": 63.0057
+    },
+    "test.parquet": {
+      "path": "data/processed/test.parquet",
+      "size_bytes": 16443783,
+      "size_mb": 15.682
+    },
+    "segment_profile.csv": {
+      "path": "data/processed/segment_profile.csv",
+      "size_bytes": 931,
+      "size_mb": 0.0009
+    },
+    "segment_kmeans.joblib": {
+      "path": "models/segment_kmeans.joblib",
+      "size_bytes": 1140916,
+      "size_mb": 1.0881
+    },
+    "robust_scaler.joblib": {
+      "path": "models/robust_scaler.joblib",
+      "size_bytes": 808,
+      "size_mb": 0.0008
+    },
+    "w1_day3_amount_scaling.png": {
+      "path": "reports/screenshots/w1_day3_amount_scaling.png",
+      "size_bytes": 147599,
+      "size_mb": 0.1408
+    }
+  },
+  "validation_checks": {
+    "raw_csv_sha256_unchanged": true,
+    "cleaned_row_count_283726": true,
+    "every_transaction_has_single_valid_segment": true,
+    "exact_20_segments_BRS01_to_BRS20": true,
+    "kmeans_fitted_only_on_V1_to_V28": true,
+    "predictors_exclude_txn_id_Risk_Segment_and_raw_Amount_Time": true,
+    "stratified_split_preserves_class_rate": true,
+    "scaler_fitted_only_on_train_Amount_and_Time": true,
+    "test_scaled_with_training_scaler": true,
+    "smote_applied_only_to_train_10pct_ratio": true,
+    "test_set_unchanged_after_smote": true,
+    "unscaled_Amount_Time_preserved_in_transactions_clean": true,
+    "parquet_and_joblib_reload_ok": true,
+    "scaling_plot_exists_and_non_empty": true
+  },
+  "all_validations_passed": true
+}
