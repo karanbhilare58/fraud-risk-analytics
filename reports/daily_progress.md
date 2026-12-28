@@ -602,3 +602,82 @@ https://github.com/karanbhilare58/fraud-risk-analytics
 **Day 4 Conclusion**
 
 Both leakage-safe candidate pipelines completed 5-fold stratified CV cleanly with zero leakage violations. **Histogram Gradient Boosting** currently ranks first on Mean PR-AUC and is ready for Day 5 review and approval.
+
+---
+
+# Week 1 – Day 5: OOF Fraud Scoring, Threshold Analysis & Final Exports
+
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project | Visa Inc. – Credit Card Fraud Detection Using Machine Learning |
+| Platform | Internmo |
+| Domain | Data Science |
+| Week | Week 1 |
+| Day | Day 5 |
+| Date | 28 December 2026 |
+| Status | Completed (Pending GitHub Approval / Submission) |
+| Development Environment | Ubuntu Linux, VS Code, Antigravity IDE |
+| Programming Language | Python 3.13.9 (`.venv`) |
+
+---
+
+## 1. Objective
+
+Generate genuine out-of-fold (OOF) fraud probabilities for every original transaction (`283,726` rows) using the Day 4 winning **Histogram Gradient Boosting** pipeline, compute pooled OOF PR-AUC and ROC-AUC, build the 101-threshold trade-off curve (`0.00`–`1.00`, step `0.01`), create the 20-segment BRS monetary & frequency risk profile, fit and persist the fresh final full-data model (`models/fraud_model.joblib`), and export all BI-ready CSVs and Week 1 summary documentation.
+
+No Week 2 SQL, Excel, Power BI, or deployment work was started.
+
+## 2. Golden Numbers & OOF Results
+
+- **Total transactions:** `283,726` (`283,253` legitimate, `473` fraud, `0.1667%`)
+- **Total fraud loss:** `58,591.39` (total amount `25,102,001.68`)
+- **Pooled OOF PR-AUC:** **`0.847466`** (Mean fold: `0.848336 ± 0.018119`)
+- **Pooled OOF ROC-AUC:** **`0.983094`** (Mean fold: `0.983161 ± 0.004506`)
+
+## 3. Threshold Highlights
+
+| Threshold | Flagged | TP | FP | FN | Precision | Recall | Prevented Loss | Missed Loss |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `0.10` | 502 | 400 | 102 | 73 | 0.7968 | 0.8457 | 44,101.34 | 14,490.05 |
+| `0.30` | 446 | 394 | 52 | 79 | 0.8834 | 0.8330 | 43,995.23 | 14,596.16 |
+| `0.50` | 426 | 386 | 40 | 87 | 0.9061 | 0.8161 | 42,701.43 | 15,889.96 |
+| `0.70` | 411 | 382 | 29 | 91 | 0.9294 | 0.8076 | 42,669.48 | 15,921.91 |
+| `0.90` | 388 | 369 | 19 | 104 | 0.9510 | 0.7801 | 40,598.36 | 17,993.03 |
+
+## 4. Segment Risk Profile Highlights
+
+- **Top 3 by fraud rate (frequency):** `BRS-11` (`3.0450%`, `18.27×`, High), `BRS-17` (`1.4603%`, `8.76×`, High), `BRS-03` (`1.4357%`, `8.61×`, High).
+- **Top 3 by fraud loss (monetary impact):** `BRS-16` (`12,503.58`, Medium — high avg ticket size), `BRS-03` (`11,788.58`, High), `BRS-11` (`6,240.29`, High).
+
+## 5. Deliverables Created
+
+- `scripts/day5_oof_scoring_exports.py`
+- `notebooks/05_oof_scoring_threshold_analysis.ipynb`
+- `data/processed/transactions_scored.csv` (ignored by Git; strictly OOF)
+- `data/processed/segment_profile.csv` (ignored by Git; 20 BRS segments, sorted by `fraud_loss` descending)
+- `data/processed/threshold_curve.csv` (ignored by Git; 101 thresholds)
+- `models/fraud_model.joblib` (ignored by Git; fresh full-data fit)
+- `reports/day5_oof_scoring_audit.json`
+- `reports/day5_oof_scoring_report.md`
+- `reports/week1_data_quality_report.md`
+- `reports/screenshots/w1_day5_threshold_tradeoff.png`
+- `reports/screenshots/w1_day5_segment_risk_profile.png`
+- `README.md` (created with verified golden numbers)
+- `reports/daily_progress.md` (appended Week 1 Day 5 entry)
+
+## 6. GitHub Submission
+
+**Status:** Pending user review and approval (Day 5 changes have **not** been committed or pushed yet).
+
+**Repository:**  
+https://github.com/karanbhilare58/fraud-risk-analytics
+
+*(Commit URL will be added after approval and push.)*
+
+---
+
+**Day 5 & Week 1 Conclusion**
+
+All Week 1 (Days 1–5) data engineering, segmentation, CV benchmarking, OOF scoring, threshold analysis, risk profiling, and export deliverables are complete and independently validated. Ready to proceed to Week 2 after user review.

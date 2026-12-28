@@ -1,0 +1,548 @@
+{
+  "metadata": {
+    "input_file": "data/processed/transactions_clean.parquet",
+    "input_columns": 38,
+    "total_transactions": 283726,
+    "legitimate_count": 283253,
+    "fraud_count": 473,
+    "overall_fraud_rate": 0.001667,
+    "total_amount": 25102001.68,
+    "total_fraud_loss": 58591.39,
+    "raw_sha256_before": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "raw_sha256_after": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "raw_file_unchanged": true,
+    "generated_utc": "2026-12-28T05:36:35.434012+00:00"
+  },
+  "oof_evaluation": {
+    "model": "HistGradientBoostingClassifier",
+    "pipeline": "ColumnTransformer(RobustScaler on [Amount, Time]) -> SMOTE(0.10, k_neighbors=5, rs=42) -> HGB",
+    "hyperparameters": {
+      "learning_rate": 0.08,
+      "max_iter": 300,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "random_state": 42
+    },
+    "cv": {
+      "n_splits": 5,
+      "shuffle": true,
+      "random_state": 42
+    },
+    "pooled_oof_pr_auc": 0.847466,
+    "pooled_oof_roc_auc": 0.983094,
+    "fold_pr_auc_mean": 0.848336,
+    "fold_pr_auc_std": 0.018119,
+    "fold_roc_auc_mean": 0.983161,
+    "fold_roc_auc_std": 0.004506,
+    "oof_total_seconds": 64.735,
+    "oof_prob_min": 4e-08,
+    "oof_prob_mean": 0.00158903,
+    "oof_prob_max": 0.99999827,
+    "folds": [
+      {
+        "fold": 1,
+        "train_rows": 226980,
+        "val_rows": 56746,
+        "val_fraud_count": 95,
+        "pr_auc": 0.830206,
+        "roc_auc": 0.98885,
+        "fit_predict_seconds": 12.305
+      },
+      {
+        "fold": 2,
+        "train_rows": 226981,
+        "val_rows": 56745,
+        "val_fraud_count": 94,
+        "pr_auc": 0.864185,
+        "roc_auc": 0.984477,
+        "fit_predict_seconds": 13.923
+      },
+      {
+        "fold": 3,
+        "train_rows": 226981,
+        "val_rows": 56745,
+        "val_fraud_count": 94,
+        "pr_auc": 0.832901,
+        "roc_auc": 0.982378,
+        "fit_predict_seconds": 12.762
+      },
+      {
+        "fold": 4,
+        "train_rows": 226981,
+        "val_rows": 56745,
+        "val_fraud_count": 95,
+        "pr_auc": 0.844191,
+        "roc_auc": 0.976366,
+        "fit_predict_seconds": 12.662
+      },
+      {
+        "fold": 5,
+        "train_rows": 226981,
+        "val_rows": 56745,
+        "val_fraud_count": 95,
+        "pr_auc": 0.870197,
+        "roc_auc": 0.983734,
+        "fit_predict_seconds": 12.749
+      }
+    ]
+  },
+  "day4_comparison": {
+    "day4_pr_auc_mean": 0.848336,
+    "day4_pr_auc_std": 0.018119,
+    "day4_roc_auc_mean": 0.983161,
+    "day4_roc_auc_std": 0.004506
+  },
+  "threshold_summary": {
+    "threshold_count": 101,
+    "min_threshold": 0.0,
+    "max_threshold": 1.0,
+    "step": 0.01
+  },
+  "key_thresholds": [
+    {
+      "threshold": 0.1,
+      "flagged": 502,
+      "tp": 400,
+      "fp": 102,
+      "fn": 73,
+      "tn": 283151,
+      "precision": 0.796813,
+      "recall": 0.845666,
+      "fpr": 0.00036,
+      "prevented_loss": 44101.34,
+      "missed_loss": 14490.05
+    },
+    {
+      "threshold": 0.3,
+      "flagged": 446,
+      "tp": 394,
+      "fp": 52,
+      "fn": 79,
+      "tn": 283201,
+      "precision": 0.883408,
+      "recall": 0.832981,
+      "fpr": 0.000184,
+      "prevented_loss": 43995.23,
+      "missed_loss": 14596.16
+    },
+    {
+      "threshold": 0.5,
+      "flagged": 426,
+      "tp": 386,
+      "fp": 40,
+      "fn": 87,
+      "tn": 283213,
+      "precision": 0.906103,
+      "recall": 0.816068,
+      "fpr": 0.000141,
+      "prevented_loss": 42701.43,
+      "missed_loss": 15889.96
+    },
+    {
+      "threshold": 0.7,
+      "flagged": 411,
+      "tp": 382,
+      "fp": 29,
+      "fn": 91,
+      "tn": 283224,
+      "precision": 0.92944,
+      "recall": 0.807611,
+      "fpr": 0.000102,
+      "prevented_loss": 42669.48,
+      "missed_loss": 15921.91
+    },
+    {
+      "threshold": 0.9,
+      "flagged": 388,
+      "tp": 369,
+      "fp": 19,
+      "fn": 104,
+      "tn": 283234,
+      "precision": 0.951031,
+      "recall": 0.780127,
+      "fpr": 6.7e-05,
+      "prevented_loss": 40598.36,
+      "missed_loss": 17993.03
+    }
+  ],
+  "segment_highlights": {
+    "top_3_by_fraud_rate": [
+      {
+        "risk_segment": "BRS-11",
+        "txn_count": 2266,
+        "fraud_count": 69,
+        "total_amount": 57028.38,
+        "avg_amount": 25.17,
+        "fraud_loss": 6240.29,
+        "avg_fraud_probability": 0.031729,
+        "fraud_rate": 0.03045,
+        "risk_lift": 18.2653,
+        "risk_tier": "High"
+      },
+      {
+        "risk_segment": "BRS-17",
+        "txn_count": 1575,
+        "fraud_count": 23,
+        "total_amount": 169053.13,
+        "avg_amount": 107.34,
+        "fraud_loss": 463.05,
+        "avg_fraud_probability": 0.012692,
+        "fraud_rate": 0.014603,
+        "risk_lift": 8.7596,
+        "risk_tier": "High"
+      },
+      {
+        "risk_segment": "BRS-03",
+        "txn_count": 7035,
+        "fraud_count": 101,
+        "total_amount": 315673.6,
+        "avg_amount": 44.87,
+        "fraud_loss": 11788.58,
+        "avg_fraud_probability": 0.014902,
+        "fraud_rate": 0.014357,
+        "risk_lift": 8.6118,
+        "risk_tier": "High"
+      }
+    ],
+    "top_3_by_fraud_loss": [
+      {
+        "risk_segment": "BRS-16",
+        "txn_count": 2829,
+        "fraud_count": 10,
+        "total_amount": 4818307.02,
+        "avg_amount": 1703.18,
+        "fraud_loss": 12503.58,
+        "avg_fraud_probability": 0.003955,
+        "fraud_rate": 0.003535,
+        "risk_lift": 2.1203,
+        "risk_tier": "Medium"
+      },
+      {
+        "risk_segment": "BRS-03",
+        "txn_count": 7035,
+        "fraud_count": 101,
+        "total_amount": 315673.6,
+        "avg_amount": 44.87,
+        "fraud_loss": 11788.58,
+        "avg_fraud_probability": 0.014902,
+        "fraud_rate": 0.014357,
+        "risk_lift": 8.6118,
+        "risk_tier": "High"
+      },
+      {
+        "risk_segment": "BRS-11",
+        "txn_count": 2266,
+        "fraud_count": 69,
+        "total_amount": 57028.38,
+        "avg_amount": 25.17,
+        "fraud_loss": 6240.29,
+        "avg_fraud_probability": 0.031729,
+        "fraud_rate": 0.03045,
+        "risk_lift": 18.2653,
+        "risk_tier": "High"
+      }
+    ],
+    "tier_counts": {
+      "Low": 11,
+      "Medium": 5,
+      "High": 4
+    }
+  },
+  "segment_profile": [
+    {
+      "risk_segment": "BRS-16",
+      "txn_count": 2829,
+      "fraud_count": 10,
+      "total_amount": 4818307.02,
+      "avg_amount": 1703.18,
+      "fraud_loss": 12503.58,
+      "avg_fraud_probability": 0.003955,
+      "fraud_rate": 0.003535,
+      "risk_lift": 2.1203,
+      "risk_tier": "Medium"
+    },
+    {
+      "risk_segment": "BRS-03",
+      "txn_count": 7035,
+      "fraud_count": 101,
+      "total_amount": 315673.6,
+      "avg_amount": 44.87,
+      "fraud_loss": 11788.58,
+      "avg_fraud_probability": 0.014902,
+      "fraud_rate": 0.014357,
+      "risk_lift": 8.6118,
+      "risk_tier": "High"
+    },
+    {
+      "risk_segment": "BRS-11",
+      "txn_count": 2266,
+      "fraud_count": 69,
+      "total_amount": 57028.38,
+      "avg_amount": 25.17,
+      "fraud_loss": 6240.29,
+      "avg_fraud_probability": 0.031729,
+      "fraud_rate": 0.03045,
+      "risk_lift": 18.2653,
+      "risk_tier": "High"
+    },
+    {
+      "risk_segment": "BRS-20",
+      "txn_count": 23204,
+      "fraud_count": 39,
+      "total_amount": 1476762.06,
+      "avg_amount": 63.64,
+      "fraud_loss": 5723.27,
+      "avg_fraud_probability": 0.001434,
+      "fraud_rate": 0.001681,
+      "risk_lift": 1.0082,
+      "risk_tier": "Medium"
+    },
+    {
+      "risk_segment": "BRS-13",
+      "txn_count": 18583,
+      "fraud_count": 102,
+      "total_amount": 657346.35,
+      "avg_amount": 35.37,
+      "fraud_loss": 5493.4,
+      "avg_fraud_probability": 0.005385,
+      "fraud_rate": 0.005489,
+      "risk_lift": 3.2925,
+      "risk_tier": "High"
+    },
+    {
+      "risk_segment": "BRS-08",
+      "txn_count": 9408,
+      "fraud_count": 38,
+      "total_amount": 572788.87,
+      "avg_amount": 60.88,
+      "fraud_loss": 4798.61,
+      "avg_fraud_probability": 0.003394,
+      "fraud_rate": 0.004039,
+      "risk_lift": 2.4228,
+      "risk_tier": "Medium"
+    },
+    {
+      "risk_segment": "BRS-01",
+      "txn_count": 29814,
+      "fraud_count": 27,
+      "total_amount": 1267942.85,
+      "avg_amount": 42.53,
+      "fraud_loss": 3535.83,
+      "avg_fraud_probability": 0.00075,
+      "fraud_rate": 0.000906,
+      "risk_lift": 0.5432,
+      "risk_tier": "Low"
+    },
+    {
+      "risk_segment": "BRS-14",
+      "txn_count": 4154,
+      "fraud_count": 15,
+      "total_amount": 720955.84,
+      "avg_amount": 173.56,
+      "fraud_loss": 2982.09,
+      "avg_fraud_probability": 0.002783,
+      "fraud_rate": 0.003611,
+      "risk_lift": 2.166,
+      "risk_tier": "Medium"
+    },
+    {
+      "risk_segment": "BRS-05",
+      "txn_count": 38829,
+      "fraud_count": 13,
+      "total_amount": 2178770.08,
+      "avg_amount": 56.11,
+      "fraud_loss": 2225.16,
+      "avg_fraud_probability": 0.00022,
+      "fraud_rate": 0.000335,
+      "risk_lift": 0.2008,
+      "risk_tier": "Low"
+    },
+    {
+      "risk_segment": "BRS-02",
+      "txn_count": 16575,
+      "fraud_count": 1,
+      "total_amount": 2469076.21,
+      "avg_amount": 148.96,
+      "fraud_loss": 1096.99,
+      "avg_fraud_probability": 2e-05,
+      "fraud_rate": 6e-05,
+      "risk_lift": 0.0362,
+      "risk_tier": "Low"
+    },
+    {
+      "risk_segment": "BRS-12",
+      "txn_count": 7949,
+      "fraud_count": 2,
+      "total_amount": 688934.31,
+      "avg_amount": 86.67,
+      "fraud_loss": 723.22,
+      "avg_fraud_probability": 0.00026,
+      "fraud_rate": 0.000252,
+      "risk_lift": 0.1509,
+      "risk_tier": "Low"
+    },
+    {
+      "risk_segment": "BRS-18",
+      "txn_count": 11102,
+      "fraud_count": 10,
+      "total_amount": 562180.51,
+      "avg_amount": 50.64,
+      "fraud_loss": 539.56,
+      "avg_fraud_probability": 0.00089,
+      "fraud_rate": 0.000901,
+      "risk_lift": 0.5403,
+      "risk_tier": "Low"
+    },
+    {
+      "risk_segment": "BRS-17",
+      "txn_count": 1575,
+      "fraud_count": 23,
+      "total_amount": 169053.13,
+      "avg_amount": 107.34,
+      "fraud_loss": 463.05,
+      "avg_fraud_probability": 0.012692,
+      "fraud_rate": 0.014603,
+      "risk_lift": 8.7596,
+      "risk_tier": "High"
+    },
+    {
+      "risk_segment": "BRS-06",
+      "txn_count": 5848,
+      "fraud_count": 11,
+      "total_amount": 297777.02,
+      "avg_amount": 50.92,
+      "fraud_loss": 183.58,
+      "avg_fraud_probability": 0.002181,
+      "fraud_rate": 0.001881,
+      "risk_lift": 1.1283,
+      "risk_tier": "Medium"
+    },
+    {
+      "risk_segment": "BRS-19",
+      "txn_count": 22208,
+      "fraud_count": 2,
+      "total_amount": 2243352.88,
+      "avg_amount": 101.02,
+      "fraud_loss": 117.96,
+      "avg_fraud_probability": 8.5e-05,
+      "fraud_rate": 9e-05,
+      "risk_lift": 0.054,
+      "risk_tier": "Low"
+    },
+    {
+      "risk_segment": "BRS-09",
+      "txn_count": 21945,
+      "fraud_count": 3,
+      "total_amount": 2458524.96,
+      "avg_amount": 112.03,
+      "fraud_loss": 81.8,
+      "avg_fraud_probability": 5.8e-05,
+      "fraud_rate": 0.000137,
+      "risk_lift": 0.082,
+      "risk_tier": "Low"
+    },
+    {
+      "risk_segment": "BRS-15",
+      "txn_count": 13501,
+      "fraud_count": 2,
+      "total_amount": 1163038.34,
+      "avg_amount": 86.14,
+      "fraud_loss": 54.85,
+      "avg_fraud_probability": 0.000151,
+      "fraud_rate": 0.000148,
+      "risk_lift": 0.0889,
+      "risk_tier": "Low"
+    },
+    {
+      "risk_segment": "BRS-10",
+      "txn_count": 30022,
+      "fraud_count": 5,
+      "total_amount": 1605297.05,
+      "avg_amount": 53.47,
+      "fraud_loss": 39.57,
+      "avg_fraud_probability": 0.000144,
+      "fraud_rate": 0.000167,
+      "risk_lift": 0.0999,
+      "risk_tier": "Low"
+    },
+    {
+      "risk_segment": "BRS-04",
+      "txn_count": 394,
+      "fraud_count": 0,
+      "total_amount": 365279.78,
+      "avg_amount": 927.11,
+      "fraud_loss": 0.0,
+      "avg_fraud_probability": 0.000486,
+      "fraud_rate": 0.0,
+      "risk_lift": 0.0,
+      "risk_tier": "Low"
+    },
+    {
+      "risk_segment": "BRS-07",
+      "txn_count": 16485,
+      "fraud_count": 0,
+      "total_amount": 1013912.44,
+      "avg_amount": 61.51,
+      "fraud_loss": 0.0,
+      "avg_fraud_probability": 3e-05,
+      "fraud_rate": 0.0,
+      "risk_lift": 0.0,
+      "risk_tier": "Low"
+    }
+  ],
+  "final_model": {
+    "path": "models/fraud_model.joblib",
+    "size_bytes": 1279965,
+    "fit_seconds": 13.919,
+    "trained_on_all_original_rows": 283726,
+    "used_for_oof_export": false
+  },
+  "output_files": {
+    "transactions_scored.csv": {
+      "path": "data/processed/transactions_scored.csv",
+      "size_bytes": 18053370,
+      "size_mb": 17.217
+    },
+    "segment_profile.csv": {
+      "path": "data/processed/segment_profile.csv",
+      "size_bytes": 1466,
+      "size_mb": 0.0014
+    },
+    "threshold_curve.csv": {
+      "path": "data/processed/threshold_curve.csv",
+      "size_bytes": 7149,
+      "size_mb": 0.0068
+    },
+    "fraud_model.joblib": {
+      "path": "models/fraud_model.joblib",
+      "size_bytes": 1279965,
+      "size_mb": 1.2207
+    },
+    "w1_day5_threshold_tradeoff.png": {
+      "path": "reports/screenshots/w1_day5_threshold_tradeoff.png",
+      "size_bytes": 193649,
+      "size_mb": 0.1847
+    },
+    "w1_day5_segment_risk_profile.png": {
+      "path": "reports/screenshots/w1_day5_segment_risk_profile.png",
+      "size_bytes": 266010,
+      "size_mb": 0.2537
+    }
+  },
+  "validation_checks": {
+    "raw_csv_sha256_unchanged": true,
+    "oof_probability_for_every_original_row_exactly_once": true,
+    "oof_probabilities_finite_in_0_1": true,
+    "oof_metrics_valid_and_match_day4_folds": true,
+    "oof_probs_distinct_from_final_insample_model": true,
+    "threshold_curve_exact_101_thresholds": true,
+    "confusion_matrix_reconciles_all_thresholds": true,
+    "prevented_plus_missed_loss_reconciles": true,
+    "segment_profile_exact_20_segments_reconciles": true,
+    "segment_risk_tiers_follow_prd_rules": true,
+    "scored_csv_exact_rows_unique_txn_id_no_smote": true,
+    "final_model_reloads_cleanly": true,
+    "screenshots_exist_and_non_empty": true
+  },
+  "all_validations_passed": true
+}
