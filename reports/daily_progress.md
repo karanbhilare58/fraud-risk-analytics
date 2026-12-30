@@ -681,3 +681,54 @@ https://github.com/karanbhilare58/fraud-risk-analytics
 **Day 5 & Week 1 Conclusion**
 
 All Week 1 (Days 1–5) data engineering, segmentation, CV benchmarking, OOF scoring, threshold analysis, risk profiling, and export deliverables are complete and independently validated. Ready to proceed to Week 2 after user review.
+
+---
+
+# Week 2 – Day 6: PostgreSQL Environment & Data Loading
+
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project | Visa Inc. – Credit Card Fraud Detection Using Machine Learning |
+| Platform | Internmo |
+| Domain | Data Science |
+| Week | Week 2 |
+| Day | Day 6 |
+| Date | 30 December 2026 |
+| Base Commit | `31ffe705e4211e63209b61cd9ad633bb809214ed` |
+| Status | Completed (Pending Review / Not Committed) |
+| Database | `fraud_risk_analytics` (PostgreSQL 16.16 via Docker, `127.0.0.1:5432`) |
+
+---
+
+## 1. Environment & Database Setup
+
+- Native PostgreSQL was not pre-installed on Ubuntu 24.04.5 LTS and `sudo` required a password; with user approval, launched official `postgres:16` Docker container `fraud-risk-postgres` (persistent volume `fraud_risk_pgdata`, loopback-only `127.0.0.1:5432`, credentials stored solely in gitignored `.env`).
+- Verified `PostgreSQL 16.16` accepting connections and created database `fraud_risk_analytics`.
+
+## 2. Schema, Client-Side Load & Indexing
+
+- Created `sql/00_schema_and_load.sql` with PRD Section 10.1 definitions for `fraud_txn` and `segment_profile` (primary keys, `CHECK` constraints, exact `NUMERIC` monetary types).
+- Loaded both Week 1 exports using client-side `\copy`: `283,726` rows into `fraud_txn` (`23 MB` table, `16 MB` indexes) and `20` rows into `segment_profile` (`8,192 bytes`).
+- Created all three PRD indexes: `idx_txn_segment_hour`, `idx_txn_hour_of_day`, `idx_txn_probability`.
+- Ran `ANALYZE fraud_txn;` and `ANALYZE segment_profile;`.
+
+## 3. Reconciliation Results
+
+- Transactions: `283,726` (`283,253` legitimate, `473` fraud) — **PASS**
+- Total fraud loss: `58,591.39` (total amount `25,102,001.68`) — **PASS**
+- Distinct segments: `20` in both tables; cross-table mismatched segments: `0` — **PASS**
+- Duplicate `txn_id`: `0`; NULL required columns: `0`; out-of-range probabilities/scores: `0` — **PASS**
+
+## 4. Deliverables Created
+
+- `sql/00_schema_and_load.sql`
+- `reports/day6_database_setup_report.md`
+- `reports/day6_database_audit.json`
+- `reports/screenshots/w2_database_reconciliation.png`
+- `reports/daily_progress.md` (appended Week 2 Day 6 entry)
+
+## 5. GitHub Submission
+
+**Status:** Pending user review (not committed or pushed yet). No Week 2 analytical queries or views started.

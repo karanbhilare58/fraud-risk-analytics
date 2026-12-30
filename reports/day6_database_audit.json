@@ -1,0 +1,117 @@
+{
+  "metadata": {
+    "milestone": "Week 2 - Day 6: PostgreSQL Environment and Data Loading",
+    "base_commit": "31ffe705e4211e63209b61cd9ad633bb809214ed",
+    "generated_utc": "2026-12-30T04:34:00+00:00",
+    "runtime_mode": "Docker container (fraud-risk-postgres, image postgres:16, bound to 127.0.0.1:5432)",
+    "postgresql_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu",
+    "service_status": "accepting connections",
+    "database_name": "fraud_risk_analytics",
+    "credentials_logged": false
+  },
+  "sql_artifact": "sql/00_schema_and_load.sql",
+  "source_csvs": {
+    "transactions_scored": {
+      "path": "data/processed/transactions_scored.csv",
+      "rows": 283726,
+      "columns": 10,
+      "nulls": 0,
+      "duplicate_txn_ids": 0,
+      "column_order": [
+        "txn_id",
+        "time_seconds",
+        "day_index",
+        "hour_index",
+        "hour_of_day",
+        "amount",
+        "risk_segment",
+        "is_fraud",
+        "fraud_probability",
+        "risk_score"
+      ]
+    },
+    "segment_profile": {
+      "path": "data/processed/segment_profile.csv",
+      "rows": 20,
+      "columns": 10,
+      "nulls": 0,
+      "column_order": [
+        "risk_segment",
+        "txn_count",
+        "fraud_count",
+        "total_amount",
+        "avg_amount",
+        "fraud_loss",
+        "avg_fraud_probability",
+        "fraud_rate",
+        "risk_lift",
+        "risk_tier"
+      ]
+    }
+  },
+  "tables": {
+    "fraud_txn": {
+      "loaded_rows": 283726,
+      "table_size": "23 MB",
+      "index_size": "16 MB",
+      "last_analyze_utc": "2026-12-30T04:41:48.168243+00:00",
+      "primary_key": "txn_id",
+      "indexes": [
+        "fraud_txn_pkey",
+        "idx_txn_segment_hour",
+        "idx_txn_hour_of_day",
+        "idx_txn_probability"
+      ],
+      "index_definitions": {
+        "idx_txn_segment_hour": "CREATE INDEX idx_txn_segment_hour ON public.fraud_txn USING btree (risk_segment, hour_index)",
+        "idx_txn_hour_of_day": "CREATE INDEX idx_txn_hour_of_day ON public.fraud_txn USING btree (hour_of_day)",
+        "idx_txn_probability": "CREATE INDEX idx_txn_probability ON public.fraud_txn USING btree (fraud_probability)"
+      }
+    },
+    "segment_profile": {
+      "loaded_rows": 20,
+      "table_size": "8192 bytes",
+      "index_size": "16 kB",
+      "last_analyze_utc": "2026-12-30T04:33:51.786453+00:00",
+      "primary_key": "risk_segment",
+      "indexes": [
+        "segment_profile_pkey"
+      ]
+    }
+  },
+  "reconciliation": {
+    "total_transactions": 283726,
+    "legitimate_count": 283253,
+    "fraud_count": 473,
+    "total_amount": 25102001.68,
+    "total_fraud_loss": 58591.39,
+    "distinct_segments_fraud_txn": 20,
+    "segment_profile_rows": 20,
+    "segment_profile_txn_sum": 283726,
+    "segment_profile_fraud_sum": 473,
+    "segment_profile_loss_sum": 58591.39,
+    "cross_table_mismatched_segments": 0,
+    "duplicate_txn_ids": 0,
+    "null_required_cols": 0,
+    "prob_out_of_range": 0,
+    "risk_score_out_of_range": 0
+  },
+  "validation_checks": {
+    "fraud_txn_count_283726": true,
+    "fraud_count_473": true,
+    "legitimate_count_283253": true,
+    "total_fraud_loss_58591_39": true,
+    "total_amount_25102001_68": true,
+    "distinct_segments_20": true,
+    "segment_profile_rows_20": true,
+    "zero_duplicate_txn_ids": true,
+    "zero_null_required_cols": true,
+    "prob_within_0_to_1": true,
+    "risk_score_within_0_to_100": true,
+    "segment_profile_totals_reconcile": true,
+    "cross_table_zero_mismatches": true,
+    "all_3_prd_indexes_created": true,
+    "analyze_completed": true
+  },
+  "all_validations_passed": true
+}
