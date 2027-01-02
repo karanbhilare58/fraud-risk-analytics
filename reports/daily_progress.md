@@ -782,3 +782,53 @@ All Week 1 (Days 1–5) data engineering, segmentation, CV benchmarking, OOF sco
 - Query 2, Query 2b, Query 3, and reporting views have **not** been started.
 - No Week 1 files, schema objects, or source data were modified.
 - Nothing has been staged, committed, or pushed.
+
+---
+
+# Week 2 – Day 8: PRD Query 2 (Dense Hourly Grid & Volume Spike Detection) & Query 2b
+
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project | Visa Inc. – Credit Card Fraud Detection Using Machine Learning |
+| Platform | Internmo |
+| Domain | Data Science |
+| Week | Week 2 |
+| Day | Day 8 |
+| Date | 2 January 2027 |
+| Base Commit (Day 7) | `8ac9a277c58b4af3be2773df8b671f9cb1bcc89c` |
+| Status | Completed (Pending Review / Not Committed) |
+
+---
+
+## 1. Tasks Completed
+
+- Verified clean Git state at `8ac9a27`, running `fraud-risk-postgres` container, and golden counts (`283,726` / `283,253` / `473` / `58,591.39` / `20` segments).
+- Created `sql/02_volume_spike_detection.sql` implementing exact PRD Query 2 CTEs (`params`, `grid`, `hourly_volume`, `baseline`, `scored`), dense 960-row grid, `COUNT(t.txn_id)`, literal `ROWS BETWEEN 24 PRECEDING AND 1 PRECEDING`, `LAG(txn_count, 24)`, `NULLIF` division-by-zero protection, `risk_tier` join, and `spike_type` classification.
+- Created `sql/02b_volume_spike_30day_production.sql` preserving exact PRD production schema (`payments.transactions`, `txn_ts`, `merchant_id`, trailing 30-day `INTERVAL` range, `>= 14` history days, `>= 4.0×`, `CURRENT_DATE - 1`) with clear non-executability header comment.
+- Executed Query 2, exported `reports/sql_results/q2_volume_spikes.csv`, confirmed determinism via SHA-256, and independently validated all 960 grid rows & 24 spikes in Python (`0.0000` max diff).
+
+## 2. Key Results
+
+- Dense grid: `960` rows (`20 × 48`), `143` zero-volume hours preserved, `20` clean NULL baselines at `hour_index = 0`, `2` zero-baseline rows safely guarded (`BRS-06 h=1`, `BRS-18 h=1`).
+- Eligibility funnel: `960` → `720` (`history >= 12`) → `547` (`txn_count >= 20`) → **`24` spikes** (`spike_ratio >= 4.0`).
+- Spike breakdown: `18` *vs baseline AND vs same hour yesterday*, `6` *vs baseline only*.
+- Top spike: `BRS-01, hour_index = 24` (`1,121` txns vs `71.6667` baseline, `15.6419×`, `+1,464.19%`).
+- High-tier spikes: `6` in `BRS-13` (`6` fraud txns across spike hours).
+
+## 3. Deliverables Created
+
+- `sql/02_volume_spike_detection.sql`
+- `sql/02b_volume_spike_30day_production.sql`
+- `reports/sql_results/q2_volume_spikes.csv`
+- `reports/day8_query2_validation_report.md`
+- `reports/screenshots/w2_day8_q2_results.png`
+- `reports/screenshots/w2_day8_q2_validation.png`
+- `reports/daily_progress.md` (appended Week 2 Day 8 entry)
+
+## 4. Limitations & Restrictions
+
+- Query 2b is a production reference query only; `payments.transactions`, `txn_ts`, and `merchant_id` do not exist in the 48-hour `fraud_risk_analytics` database.
+- All `24` detected spikes occur in `hour_index 24–36` amid Day 0 empty-hour gaps; volume spikes alone do not imply elevated fraud.
+- No Week 1, Day 6, or Day 7 deliverables modified; Day 9 not started; nothing staged, committed, or pushed.
