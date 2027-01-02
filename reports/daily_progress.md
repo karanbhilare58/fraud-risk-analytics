@@ -732,3 +732,53 @@ All Week 1 (Days 1–5) data engineering, segmentation, CV benchmarking, OOF sco
 ## 5. GitHub Submission
 
 **Status:** Pending user review (not committed or pushed yet). No Week 2 analytical queries or views started.
+
+---
+
+# Week 2 – Day 7: PRD Query 1 (3-Hour Rolling Fraud Rate)
+
+## Project Information
+
+| Field | Details |
+|---|---|
+| Project | Visa Inc. – Credit Card Fraud Detection Using Machine Learning |
+| Platform | Internmo |
+| Domain | Data Science |
+| Week | Week 2 |
+| Day | Day 7 |
+| Date | 2 January 2027 |
+| Base Commit (Day 6 Verified on `origin/main`) | `56b413d469ad75d7f62544ab774594d2ff919389` |
+| Status | Completed (Pending Review / Not Committed) |
+
+---
+
+## 1. Tasks Completed
+
+- Verified Day 6 commit `56b413d` is present on `origin/main` with clean working tree.
+- Completed PostgreSQL pre-flight: container `fraud-risk-postgres` up, golden numbers intact (`283,726` txns, `473` fraud, `58,591.39` loss, `20` segments), and all three PRD indexes exact.
+- Created `sql/01_rolling_fraud_rate.sql` implementing **PRD Section 10.2 Query 1 only** (Query 1A full rolling series with `RANGE BETWEEN 2 PRECEDING AND CURRENT ROW`, weighted primary + simple-avg comparison; Query 1B `ROW_NUMBER()` peak eligible hour with `txn_3h >= 100`).
+- Exported both query result sets to `reports/sql_results/`.
+- Independently validated **all 817 rows** and **all 19 peak eligible segments** against Python calculations from `data/processed/transactions_scored.csv`.
+- Documented `RANGE` vs. `ROWS` (`46 / 817` rows differ; `12` segments have `143` missing hours) and weighted vs. unweighted distortion (`BRS-03` hour `26`: `4.9327%` weighted vs. `21.6124%` simple average).
+
+## 2. Key Results & Exported Row Counts
+
+- `reports/sql_results/q1_rolling_fraud_rate.csv`: `817` rows (`0` max diff on `txn_3h`, `fraud_3h`, `fraud_loss_3h`, `window_hours_present`, and `rolling_fraud_rate_simple_avg`; `0.000001` rounding diff on `rolling_fraud_rate_weighted`).
+- `reports/sql_results/q1_peak_eligible_hour_per_segment.csv`: `19` rows (`BRS-04` excluded: max `txn_3h = 85 < 100`).
+- Highest eligible 3-hour rolling weighted fraud rate: `BRS-11` at `hour_index = 7` (`25.7813%`, `33 / 128`, loss `3,517.46`).
+
+## 3. Deliverables Created
+
+- `sql/01_rolling_fraud_rate.sql`
+- `reports/sql_results/q1_rolling_fraud_rate.csv`
+- `reports/sql_results/q1_peak_eligible_hour_per_segment.csv`
+- `reports/day7_query1_validation_report.md`
+- `reports/screenshots/w2_day7_q1_results.png`
+- `reports/screenshots/w2_day7_q1_validation.png`
+- `reports/daily_progress.md` (appended Week 2 Day 7 entry)
+
+## 4. Restrictions & Git Status
+
+- Query 2, Query 2b, Query 3, and reporting views have **not** been started.
+- No Week 1 files, schema objects, or source data were modified.
+- Nothing has been staged, committed, or pushed.
